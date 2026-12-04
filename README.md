@@ -28,6 +28,7 @@ This README is structured to give both human collaborators and AI assistants ful
 ### Root Files
 | File | Purpose |
 | :--- | :--- |
+| `RESEARCH_ROADMAP.md` | **Status audit & remaining tasks** for achieving research novelty (unseen-speaker/SNR tests, streaming DET/FA-per-hour, Log-Mel ablation, on-device TFLite Micro firmware, and cross-MCU profiling). |
 | `config.py` | **Single source of truth** for audio, Log-Mel, label, dataset path, training, streaming, and quantization hyperparameters. Run `python config.py` to self-test. |
 | `features.py` | **Shared feature extractor** (`load_audio`, `extract_features`, `extract_features_from_file`) producing `(128, 201)` float32 Log-Mel spectrograms. Run `python features.py` to self-test. |
 | `requirements.txt` | Core Python dependencies (`tensorflow`, `numpy`, `librosa`, `scikit-learn`, `soundfile`, `matplotlib`). Optional runtime extras: `sounddevice`, `pyserial`, `av`, `psutil`. |
