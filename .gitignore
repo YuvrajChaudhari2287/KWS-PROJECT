@@ -1,0 +1,25 @@
+# Python virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+
+# Large datasets & generated feature arrays (regenerate via src/ scripts)
+dataset/
+
+# Nested upstream TFLite Micro repository
+tflite-micro/
+
+# Compiled firmware build artifacts
+stm32_firmware/build/
+esp32_firmware/build/
+esp32_firmware/.pio/
+
+# IDE & OS files
+.vscode/
+.idea/
+*.log
+.DS_Store
+Thumbs.db
