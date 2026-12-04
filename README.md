@@ -125,22 +125,21 @@ python src/web_dashboard.py
 *(Or double-click `run_web_dashboard.bat` on Windows.)*
 
 ### 3. Retrain & Quantize from Scratch (Optional)
-Since `dataset/` is excluded from Git (`.gitignore`), regenerate data before retraining:
+The curated `"nova"` + `"unknown"` audio splits (`dataset/baseline3/`), custom WhatsApp recordings (`dataset/raw_whatsapp_processed/`), and `dataset/hard_negatives/` are included in this repository, so you can extract features and retrain directly:
 ```bash
-python src/download_data.py
-python src/generate_nova_dataset.py        # or src/process_whatsapp_audio.py
-python src/prepare_baseline3.py
 python src/make_baseline3_features.py
 python src/train_dscnn.py
 python src/quantize_dscnn.py
 python src/evaluate_dscnn_int8.py
 python src/export_tflite_to_c.py
 ```
+*(To rebuild `dataset/baseline3/` from scratch, first run `python src/download_data.py`, `python src/generate_nova_dataset.py` or `python src/process_whatsapp_audio.py`, and `python src/prepare_baseline3.py`.)*
 
 ---
 
-## 4. What Is Excluded from Git (`.gitignore`)
-- `.venv/`, `__pycache__/`: Local Python virtual environment and bytecode caches.
-- `dataset/`: Raw Google Speech Commands audio, processed WhatsApp clips, and extracted `.npy` feature arrays.
-- `tflite-micro/`: Nested upstream TensorFlow Lite for Microcontrollers git repository.
-- `stm32_firmware/build/`: Compiled `.bin`, `.elf`, and `.map` firmware binaries.
+## 4. What Is Included vs. Excluded in Git (`.gitignore`)
+- **Included:** All code, pre-trained models (`models_*.keras`, `models_dscnn_int8.tflite`), `dataset/baseline3/` (2,200 curated train/val/test WAVs), `dataset/raw_whatsapp_processed/`, `dataset/hard_negatives/`, `stm32_firmware/build/` (`firmware.bin`, `firmware.elf`, `firmware.map`), `plots/`, and `results/`.
+- **Excluded:**
+  - `.venv/`, `__pycache__/`: Local Python virtual environment and bytecode caches.
+  - `dataset/raw/` (`~3.2 GB` Google Speech Commands) & `dataset/features_baseline3/` (`X_train.npy` is `176.66 MB`, over GitHub's `100 MB` file limit — regenerate via `python src/make_baseline3_features.py`).
+  - `tflite-micro/`: Nested upstream TensorFlow Lite for Microcontrollers git repository.

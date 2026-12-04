@@ -6,14 +6,16 @@ __pycache__/
 *$py.class
 .ipynb_checkpoints/
 
-# Large datasets & generated feature arrays (regenerate via src/ scripts)
-dataset/
+# Large raw/generated datasets (custom & curated datasets are tracked below)
+dataset/*
+!dataset/raw_whatsapp_processed/
+!dataset/hard_negatives/
+!dataset/baseline3/
 
 # Nested upstream TFLite Micro repository
 tflite-micro/
 
-# Compiled firmware build artifacts
-stm32_firmware/build/
+# Compiled firmware build artifacts (stm32_firmware/build/ is tracked)
 esp32_firmware/build/
 esp32_firmware/.pio/
 
